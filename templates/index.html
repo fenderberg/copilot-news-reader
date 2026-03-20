@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Artikelen — AI Nieuws Reader{% endblock %}
+
+{% block content %}
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <h3>Feeds</h3>
+    <ul class="feed-nav">
+      <li>
+        <a href="/articles/"
+           hx-get="/articles/"
+           hx-target="#article-list"
+           hx-push-url="true"
+           class="feed-nav-link {% if not filter_feed %}active{% endif %}">
+          Alle artikelen
+        </a>
+      </li>
+      {% for feed in feeds %}
+        <li>
+          <a href="/articles/?feed_id={{ feed.id }}"
+             hx-get="/articles/?feed_id={{ feed.id }}"
+             hx-target="#article-list"
+             hx-push-url="true"
+             class="feed-nav-link {% if filter_feed == feed.id %}active{% endif %}">
+            {{ feed.title or feed.url }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="sidebar-section">
+    <h3>Filteren</h3>
+    <form hx-get="/articles/" hx-target="#article-list" hx-push-url="true">
+      <label>Min. score
+        <select name="min_score" class="input-sm">
+          <option value="">Alle</option>
+          <option value="5" {% if filter_score == 5 %}selected{% endif %}>5+</option>
+          <option value="7" {% if filter_score == 7 %}selected{% endif %}>7+</option>
+          <option value="9" {% if filter_score == 9 %}selected{% endif %}>9+</option>
+        </select>
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="interesting" value="true"
+          {% if filter_interesting %}checked{% endif %}>
+        Alleen interessant
+      </label>
+      <button type="submit" class="btn btn-sm">Filter</button>
+    </form>
+  </div>
+
+  <div class="sidebar-section stats">
+    <h3>Statistieken</h3>
+    <dl>
+      <dt>Feeds</dt><dd>{{ stats.feeds }}</dd>
+      <dt>Artikelen</dt><dd>{{ stats.total_articles }}</dd>
+      <dt>Geanalyseerd</dt><dd>{{ stats.processed }}</dd>
+      <dt>Interessant</dt><dd>{{ stats.interesting }}</dd>
+    </dl>
+    <button
+      hx-post="/ai/process-all"
+      hx-target="#ai-status"
+      hx-swap="innerHTML"
+      class="btn btn-sm" style="margin-top:0.5rem">
+      ✦ Analyseer alles
+    </button>
+    <span id="ai-status"></span>
+  </div>
+</aside>
+
+<main class="main-content">
+  <div id="article-list">
+    {% include "partials/article_list.html" %}
+  </div>
+</main>
+{% endblock %}

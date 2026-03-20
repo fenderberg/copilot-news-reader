@@ -1,0 +1,21 @@
+<div class="newsletter-result" id="newsletter-draft-{{ draft.id }}">
+  <div class="newsletter-header">
+    <h2>{{ draft.title }}</h2>
+    <div class="newsletter-actions">
+      <button onclick="copyNewsletter()" class="btn btn-sm">⎘ Kopieer</button>
+      <a href="/newsletter/{{ draft.id }}/download" class="btn btn-sm">↓ Download .md</a>
+    </div>
+  </div>
+  <pre class="newsletter-body" id="newsletter-body">{{ draft.body_markdown }}</pre>
+</div>
+
+<script>
+function copyNewsletter() {
+  const text = document.getElementById('newsletter-body').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = event.target;
+    btn.textContent = '✓ Gekopieerd';
+    setTimeout(() => btn.textContent = '⎘ Kopieer', 2000);
+  });
+}
+</script>

@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block title %}Feeds beheren — AI Nieuws Reader{% endblock %}
+
+{% block content %}
+<div class="page-single">
+  <h1>Feeds beheren</h1>
+
+  <section class="card">
+    <h2>Feed toevoegen</h2>
+    <form
+      hx-post="/feeds/add"
+      hx-target="#feed-list"
+      hx-swap="innerHTML"
+      hx-indicator="#add-status"
+      class="add-feed-form">
+      <input
+        type="url"
+        name="url"
+        placeholder="https://example.com/feed.xml of YouTube feed URL"
+        required
+        class="input-url">
+      <button type="submit" class="btn">Toevoegen</button>
+      <span id="add-status" class="htmx-indicator muted">Bezig…</span>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Mijn feeds</h2>
+    <div id="feed-list">
+      {% include "partials/feed_list.html" %}
+    </div>
+  </section>
+
+  <!-- ── Suggesties ─────────────────────────────────────── -->
+  <section class="card">
+    <h2>📰 Microsoft & AI nieuws</h2>
+    <p class="hint">Klik op <strong>+ Voeg toe</strong> om een feed direct toe te voegen.</p>
+    <ul class="suggested-feeds">
+
+      <li class="suggest-item">
+        <div class="suggest-info">
+          <strong>Microsoft Blog</strong>
+          <span class="muted">Officiële aankondigingen van Microsoft</span>
+        </div>
+        <button class="btn btn-sm"
+          hx-post="/feeds/add"
+          hx-vals='{"url": "https://blogs.microsoft.com/feed/"}'
+          hx-target="#feed-list"
+          hx-swap="innerHTML">+ Voeg toe</button>
+      </li>
+
+      <li class="suggest-item">
+        <div class="suggest-info">
+          <strong>Microsoft 365 Blog</strong>
+          <span class="muted">Updates voor Microsoft 365 en Copilot</span>
+        </div>
+        <button class="btn btn-sm"
+          hx-post="/feeds/add"
+          hx-vals='{"url": "https://www.microsoft.com/en-us/microsoft-365/blog/feed/"}'
+          hx-target="#feed-list"
+          hx-swap="innerHTML">+ Voeg toe</button>
+      </li>
+
+      <li class="suggest-item">
+        <div class="suggest-info">
+          <strong>Azure Blog</strong>
+          <span class="muted">Azure AI, OpenAI Service en cloud-updates</span>
+        </div>
+        <button class="btn btn-sm"
+          hx-post="/feeds/add"
+          hx-vals='{"url": "https://azure.microsoft.com/en-us/blog/feed/"}'
+          hx-target="#feed-list"
+          hx-swap="innerHTML">+ Voeg toe</button>
+      </li>
+
+      <li class="suggest-item">
+        <div class="suggest-info">
+          <strong>Microsoft Tech Community — AI</strong>
+          <span class="muted">Community-berichten over AI en Copilot</span>
+        </div>
+        <button class="btn btn-sm"
+          hx-post="/feeds/add"
+          hx-vals='{"url": "https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=microsoft_search"}'
+          hx-target="#feed-list"
+          hx-swap="innerHTML">+ Voeg toe</button>
+      </li>
+
+      <li class="suggest-item">
+        <div class="suggest-info">
+          <strong>The Verge — AI</strong>
+          <span class="muted">Breed AI-nieuws, ook over Microsoft en OpenAI</span>
+        </div>
+        <button class="btn btn-sm"
+          hx-post="/feeds/add"
+          hx-vals='{"url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"}'
+          hx-target="#feed-list"
+          hx-swap="innerHTML">+ Voeg toe</button>
+      </li>
+
+      <li class="suggest-item">
+        <div class="suggest-info">
+          <strong>VentureBeat — AI</strong>
+          <span class="muted">Enterprise AI nieuws en analyses</span>
+        </div>
+        <button class="btn btn-sm"
+          hx-post="/feeds/add"
+          hx-vals='{"url": "https://venturebeat.com/category/ai/feed/"}'
+          hx-target="#feed-list"
+          hx-swap="innerHTML">+ Voeg toe</button>
+      </li>
+
+    </ul>
+  </section>
+
+  <!-- ── YouTube ─────────────────────────────────────────── -->
+  <section class="card">
+    <h2>▶ YouTube kanalen</h2>
+    <p class="hint">YouTube-video's worden als artikelen binnengehaald en door de AI geanalyseerd.</p>
+    <ul class="suggested-feeds">
+
+      <li class="suggest-item">
+        <div class="suggest-info">
+          <strong>Microsoft (officieel)</strong>
+          <span class="muted">Productlanceringen, events en Copilot demo's</span>
+        </div>
+        <button class="btn btn-sm"
+          hx-post="/feeds/add"
+          hx-vals='{"url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCFtEEv80fQVKkD4h1PF-Xqw"}'
+          hx-target="#feed-list"
+          hx-swap="innerHTML">+ Voeg toe</button>
+      </li>
+
+      <li class="suggest-item">
+        <div class="suggest-info">
+          <strong>Microsoft 365</strong>
+          <span class="muted">How-to's en nieuws over M365 en Copilot</span>
+        </div>
+        <button class="btn btn-sm"
+          hx-post="/feeds/add"
+          hx-vals='{"url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCc3pNIRzIZ8ynI38GO6H01Q"}'
+          hx-target="#feed-list"
+          hx-swap="innerHTML">+ Voeg toe</button>
+      </li>
+
+      <li class="suggest-item">
+        <div class="suggest-info">
+          <strong>Microsoft Mechanics</strong>
+          <span class="muted">Technische deep-dives op Microsoft producten</span>
+        </div>
+        <button class="btn btn-sm"
+          hx-post="/feeds/add"
+          hx-vals='{"url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJ9905MRHxwLZ2jeNQGIWxA"}'
+          hx-target="#feed-list"
+          hx-swap="innerHTML">+ Voeg toe</button>
+      </li>
+
+      <li class="suggest-item">
+        <div class="suggest-info">
+          <strong>Microsoft Developer</strong>
+          <span class="muted">AI voor developers, Azure OpenAI, GitHub Copilot</span>
+        </div>
+        <button class="btn btn-sm"
+          hx-post="/feeds/add"
+          hx-vals='{"url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsMica-v34Irf9KVTh6xx-g"}'
+          hx-target="#feed-list"
+          hx-swap="innerHTML">+ Voeg toe</button>
+      </li>
+
+    </ul>
+
+    <details class="card" style="margin-top:.75rem; box-shadow:none; border-style:dashed">
+      <summary class="hint" style="cursor:pointer">Hoe voeg ik een ander YouTube-kanaal toe?</summary>
+      <ol class="hint" style="margin-top:.5rem; padding-left:1.2rem; line-height:2">
+        <li>Ga naar het YouTube-kanaal</li>
+        <li>Klik rechts → <em>Paginabron weergeven</em></li>
+        <li>Zoek op <code>channel_id</code> — je ziet iets als <code>UCxxxxxx</code></li>
+        <li>Vul in het URL-vak in:<br>
+          <code>https://www.youtube.com/feeds/videos.xml?channel_id=UCxxxxxx</code></li>
+      </ol>
+    </details>
+  </section>
+
+</div>
+{% endblock %}

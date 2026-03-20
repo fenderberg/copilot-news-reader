@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AI Nieuws Reader{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="nav-brand" href="/">AI Nieuws Reader</a>
+    <div class="nav-links">
+      <a href="/articles/" class="nav-link">Artikelen</a>
+      <a href="/feeds/" class="nav-link">Feeds</a>
+      <a href="/newsletter/" class="nav-link">Nieuwsbrief</a>
+      <a href="/settings/" class="nav-link">⚙ Instellingen</a>
+    </div>
+    <div class="nav-actions">
+      <button
+        hx-post="/feeds/refresh-all"
+        hx-target="#refresh-status"
+        hx-swap="innerHTML"
+        class="btn btn-sm">
+        ↻ Vernieuwen
+      </button>
+      <span id="refresh-status"></span>
+    </div>
+  </nav>
+
+  <div class="layout">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{% if articles %}
+  {% for article in articles %}
+    {% include "partials/article_card.html" %}
+  {% endfor %}
+{% else %}
+  <p class="empty-state">Geen artikelen gevonden. Voeg feeds toe en vernieuw.</p>
+{% endif %}

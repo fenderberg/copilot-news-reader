@@ -1,0 +1,84 @@
+{% set score = article.relevance_score %}
+{% set score_class = "score-high" if score and score >= 7 else ("score-mid" if score and score >= 4 else "score-low") %}
+{% set title = article.rewritten_title or article.original_title %}
+
+<article class="card" id="article-{{ article.id }}">
+  <div class="card-header">
+    <div class="card-meta">
+      <span class="feed-name">{{ article.feed_title or "Onbekend" }}</span>
+      {% if article.pub_date %}
+        <span class="pub-date">{{ article.pub_date[:10] }}</span>
+      {% endif %}
+      {% if score %}
+        <span class="score-badge {{ score_class }}">{{ score }}/10</span>
+      {% endif %}
+    </div>
+    {% if article.tags %}
+      <div class="tags">
+        {% for tag in article.tags %}
+          <span class="tag">{{ tag }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <h2 class="card-title">
+    <a href="{{ article.link }}" target="_blank" rel="noopener">{{ title }}</a>
+  </h2>
+
+  {% if article.rewritten_title and article.rewritten_title != article.original_title %}
+    <p class="original-title">Origineel: {{ article.original_title }}</p>
+  {% endif %}
+
+  {% if article.summary %}
+    <p class="summary">{{ article.summary }}</p>
+    {% if article.takeaway %}
+      <p class="takeaway"><strong>Inzicht:</strong> {{ article.takeaway }}</p>
+    {% endif %}
+  {% elif article.description %}
+    <p class="summary">{{ article.description[:300] }}{% if article.description|length > 300 %}…{% endif %}</p>
+  {% endif %}
+
+  <div class="card-actions">
+    {% if not article.ai_processed_at %}
+      <button
+        hx-post="/ai/process/{{ article.id }}"
+        hx-target="#article-{{ article.id }}"
+        hx-swap="outerHTML"
+        hx-indicator="#article-{{ article.id }}"
+        class="btn btn-sm">
+        ✦ Analyseer
+      </button>
+    {% endif %}
+
+    <details class="feedback-form">
+      <summary class="btn btn-sm {% if article.is_interesting %}btn-active{% endif %}">
+        {% if article.is_interesting %}★ Interessant{% else %}☆ Markeer{% endif %}
+      </summary>
+      <form
+        hx-post="/articles/{{ article.id }}/feedback"
+        hx-target="#article-{{ article.id }}"
+        hx-swap="outerHTML"
+        class="feedback-inner">
+        <label class="radio-label">
+          <input type="radio" name="is_interesting" value="1"
+            {% if article.is_interesting %}checked{% endif %}> Interessant
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="is_interesting" value="0"
+            {% if not article.is_interesting %}checked{% endif %}> Niet interessant
+        </label>
+        <textarea name="reason" placeholder="Waarom vind je dit interessant? (optioneel)" rows="2">{{ article.reason or "" }}</textarea>
+        <button type="submit" class="btn btn-sm">Opslaan</button>
+      </form>
+    </details>
+
+    {% if article.is_interesting %}
+      <span class="badge badge-ok">★ Interessant</span>
+    {% endif %}
+
+    {% if feedback_saved is defined and feedback_saved %}
+      <span class="badge badge-ok">Opgeslagen ✓</span>
+    {% endif %}
+  </div>
+</article>

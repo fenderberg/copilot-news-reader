@@ -1,0 +1,33 @@
+{% if feeds %}
+  <ul class="feed-list">
+    {% for feed in feeds %}
+      <li class="feed-item">
+        <div class="feed-info">
+          <span class="feed-title">{{ feed.title or feed.url }}</span>
+          {% if feed.fetch_error %}
+            <span class="badge badge-error" title="{{ feed.fetch_error }}">Fout</span>
+          {% endif %}
+          {% if feed.last_fetched_at %}
+            <span class="feed-date">{{ feed.last_fetched_at[:16] }}</span>
+          {% endif %}
+        </div>
+        <div class="feed-actions">
+          <button
+            hx-post="/feeds/{{ feed.id }}/refresh"
+            hx-target="#feed-status-{{ feed.id }}"
+            hx-swap="innerHTML"
+            class="btn btn-sm">↻</button>
+          <span id="feed-status-{{ feed.id }}"></span>
+          <button
+            hx-post="/feeds/{{ feed.id }}/delete"
+            hx-target="#feed-list"
+            hx-swap="innerHTML"
+            hx-confirm="Feed '{{ feed.title or feed.url }}' verwijderen?"
+            class="btn btn-sm btn-danger">✕</button>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="empty-state">Nog geen feeds. Voeg een RSS-url toe hieronder.</p>
+{% endif %}

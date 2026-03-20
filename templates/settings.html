@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Instellingen — AI Nieuws Reader{% endblock %}
+
+{% block content %}
+<div class="page-single">
+  <h1>Instellingen</h1>
+
+  {% if saved %}
+    <div class="alert alert-ok">✓ Instellingen opgeslagen.</div>
+  {% endif %}
+
+  <form method="post" action="/settings/save" class="settings-form">
+
+    <section class="card">
+      <h2>Anthropic API Key</h2>
+      <p class="hint">Nodig voor AI-functies: titels herschrijven, samenvatten, scoren en nieuwsbrieven genereren.
+        Haal je key op via <a href="https://console.anthropic.com/settings/keys" target="_blank">console.anthropic.com</a>.
+      </p>
+
+      {% if has_key %}
+        <div class="key-status">
+          <span class="badge badge-ok">✓ API key ingesteld</span>
+          <span class="muted">{{ masked_key }}</span>
+        </div>
+      {% else %}
+        <div class="key-status">
+          <span class="badge badge-error">Geen API key ingesteld</span>
+        </div>
+      {% endif %}
+
+      <label class="form-label" style="margin-top:.75rem">
+        {% if has_key %}Nieuwe key invoeren (leeg laten om huidige te bewaren){% else %}API Key{% endif %}
+        <input
+          type="password"
+          name="api_key"
+          placeholder="sk-ant-..."
+          autocomplete="off"
+          class="input-url"
+          style="margin-top:.35rem">
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Focus onderwerp</h2>
+      <p class="hint">Beschrijf waarop de AI moet focussen bij het beoordelen van artikelen.</p>
+      <label class="form-label">
+        <textarea
+          name="user_focus"
+          rows="3"
+          class="input-url"
+          style="margin-top:.35rem; resize:vertical">{{ user_focus }}</textarea>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Automatisch vernieuwen</h2>
+      <label class="form-label">
+        Interval in minuten
+        <input
+          type="number"
+          name="refresh_interval"
+          value="{{ refresh_interval }}"
+          min="5"
+          max="1440"
+          class="input-sm"
+          style="margin-top:.35rem">
+      </label>
+    </section>
+
+    <button type="submit" class="btn btn-primary">Opslaan</button>
+  </form>
+</div>
+{% endblock %}

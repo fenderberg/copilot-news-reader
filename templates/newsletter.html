@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Nieuwsbrief — AI Nieuws Reader{% endblock %}
+
+{% block content %}
+<div class="page-single">
+  <h1>Nieuwsbrief samenstellen</h1>
+
+  <section class="card">
+    <h2>Selecteer artikelen</h2>
+    <form
+      hx-post="/newsletter/generate"
+      hx-target="#newsletter-output"
+      hx-swap="innerHTML"
+      hx-indicator="#generating"
+      id="newsletter-form">
+      <div class="newsletter-title-row">
+        <input
+          type="text"
+          name="title"
+          value="Maandelijks AI Overzicht"
+          class="input-url"
+          placeholder="Titel van de nieuwsbrief">
+      </div>
+
+      <p class="hint">Geselecteerde artikelen worden meegenomen in de nieuwsbrief. Artikelen met hoge score of gemarkeerd als interessant staan bovenaan.</p>
+
+      <div class="article-checklist">
+        {% for article in articles %}
+          <label class="checklist-item {% if article.is_interesting %}is-interesting{% endif %}">
+            <input type="checkbox" name="_sel_{{ article.id }}" value="{{ article.id }}"
+              {% if article.is_interesting %}checked{% endif %}>
+            <span class="checklist-title">
+              {{ article.rewritten_title or article.original_title }}
+            </span>
+            <span class="checklist-meta">
+              {% if article.relevance_score %}
+                <span class="score-badge {% if article.relevance_score >= 7 %}score-high{% elif article.relevance_score >= 4 %}score-mid{% else %}score-low{% endif %}">
+                  {{ article.relevance_score }}/10
+                </span>
+              {% endif %}
+              {% for tag in article.tags %}
+                <span class="tag">{{ tag }}</span>
+              {% endfor %}
+            </span>
+          </label>
+        {% endfor %}
+      </div>
+
+      <script>
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+          const checked = [...document.querySelectorAll('input[type=checkbox]:checked')].map(cb => cb.value);
+          let hidden = document.getElementById('article_ids_hidden');
+          if (!hidden) {
+            hidden = document.createElement('input');
+            hidden.type = 'hidden';
+            hidden.name = 'article_ids';
+            hidden.id = 'article_ids_hidden';
+            this.appendChild(hidden);
+          }
+          hidden.value = checked.join(',');
+        });
+      </script>
+
+      <div class="form-actions">
+        <button type="submit" class="btn">✦ Genereer nieuwsbrief</button>
+        <span id="generating" class="htmx-indicator">Bezig met genereren…</span>
+      </div>
+    </form>
+  </section>
+
+  <section id="newsletter-output">
+    {% if drafts %}
+      <h2>Eerdere nieuwsbrieven</h2>
+      {% for draft in drafts %}
+        <div class="card draft-item">
+          <div class="draft-header">
+            <strong>{{ draft.title }}</strong>
+            <span class="pub-date">{{ draft.created_at[:10] }}</span>
+            <a href="/newsletter/{{ draft.id }}/download" class="btn btn-sm">↓ Download</a>
+          </div>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
